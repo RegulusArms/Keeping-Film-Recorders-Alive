@@ -1,0 +1,62 @@
+# ---- private / machine-specific ----
+CLAUDE.md
+TODO.md
+PRIVATE-COMMENTS.md
+NOTES/
+captures/
+tools/
+.claude/
+.mcp.json
+*.local.*
+TOMORROW.txt
+READ-ME-FIRST-XP.txt
+
+# ---- original vendor software (copyrighted, not ours to redistribute) ----
+wr51t.exe
+RasterPlusV6Installer.exe
+*.pdf
+extracted/
+ghidra/
+
+# film tables come from the RasterPlus / WinRascol installers; see lfrprint/lfc/README.md
+lfrprint/lfc/*
+!lfrprint/lfc/README.md
+
+# ---- scratch image dumps ----
+*.ppm
+*.pgm
+
+# ---- build outputs, binaries ----
+build/
+*.exe
+*.dll
+*.o
+*.obj
+*.res
+*.so
+*.a
+sha256.txt
+
+# ---- run-time files of the print program ----
+lfrgui.ini
+lfrgui-queue.txt
+trace-*.txt
+scsilog*.txt
+CAL_*
+*.plan
+*.bak
+film.ini.bak
+
+# ---- caches, editors, OS ----
+__pycache__/
+*.pyc
+.cache/
+.wine/
+wineprefix/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

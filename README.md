@@ -1,0 +1,63 @@
+<p align="center"><img src="KFRA.png" alt="KFRA" width="560"></p>
+
+# KFRA — Keeping Film Recorders Alive
+
+*Preserving ancient technology from the time of the pyramids.*
+
+Open replacement software for the Lasergraphics LFR family of film recorders (tested on a
+**Personal LFR Plus**, firmware 05.19). The original drivers, WinRascol and the Graphx RasterPlus
+output module, are abandonware that only runs as a time-limited trial on Windows XP. This project
+recovered the recorder's SCSI protocol from SCSI captures of that software at work, and
+re-implements it as small, dependency-free C programs that run on Windows XP (and would port to
+anything with a SCSI pass-through interface).
+
+## What works today
+
+* **`lfrprint`** — command-line tool: find the recorder, identify it, inspect film tables, expose an
+  image. Verified on hardware: its SCSI traffic is command-for-command and byte-identical (LUTs)
+  to SCSI captures of the original software.
+* **`lfrgui`** — a Windows print queue: film picker, resolution, colour balance and gamma (same
+  values as the original software, checked against the captures), fit/rotate/mirror/copies, drag-and-drop, start/stop/abort,
+  completed list, log, frame labels.
+* **Film calibration** — a labelled test roll (exposure ladder, colour, gamma), then pick the good
+  frames and the program writes a new film table + film.ini entry. Needed because no table exists
+  for any film made after about 2001.
+* **Test images** — 30 slides (`testimages/`) for judging exposure, colour, sharpness, registration
+  and framing; `testimages/00_README.txt` says what each one checks.
+
+## Layout
+
+| Path | What |
+|------|------|
+| `lfrprint/` | the programs: `src/`, `Makefile`, `README.md` (usage), `CALIBRATION.md`, `FILM-TESTING-PLAN.md` |
+| `lfrprint/lfc/` | film tables go here (not in the repo, see its README) |
+| `testimages/` | the 30 test slides, 4096x2731 PNG, 23 MB |
+| `KFRA.png` | the logo; `lfrprint/src/kfra.ico` is the program icon made from it |
+
+## Building
+
+Cross-compiled on Linux with mingw-w64 (`i686-w64-mingw32-gcc`), statically linked, no runtime
+dependencies on the XP machine:
+
+    cd lfrprint && make        # build/lfrprint.exe, build/lfrgui.exe, build/lfrprint-linux (simulator only)
+
+The Linux build drives a simulated recorder (`--sim`) and can write a trace of every SCSI command,
+so protocol changes can be checked offline.
+
+## Hardware notes
+
+Recorder on an AdvanSys ABP-915 SCSI adapter under Windows XP, reached through `\\.\SCSIn:` and
+`IOCTL_SCSI_PASS_THROUGH`. Two things that cost a day: the pass-through header must be the
+natural-alignment 44-byte layout, and a CHECK CONDITION from the recorder (its normal "busy" answer)
+arrives as Win32 error 1117, not as a successful ioctl with status 2.
+
+## Status
+
+Printing works on the real recorder. The calibration workflow is implemented and tested against the
+simulator; the first calibration roll (Fujifilm 400) is being exposed.
+
+## Licence and credits
+
+Code in this repository: MIT (see LICENSE). `third_party/stb_image.h` is public
+domain (Sean Barrett). Lasergraphics, WinRascol, RasterPlus and the film tables are the property of
+their owners and are not included.
