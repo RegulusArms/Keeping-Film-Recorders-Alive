@@ -24,6 +24,7 @@
 #include "image.h"
 #include "label.h"
 #include "cal.h"
+#include "version.h"
 
 #define APP_TITLE "KFRA Print Queue"
 #define IDI_KFRA 101
@@ -868,7 +869,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE hp, LPSTR cmd, int show) {
     if (w < 1000) w = 1000; if (h < 600) h = 600;
     g_main = CreateWindowExA(0, "LfrGuiMain", APP_TITLE, WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, x, y, w, h, NULL, NULL, hi, NULL);
     if (!g_main) return 1;
-    logf_("KFRA Print Queue (lfrgui). Settings in %s", g_ini);
+    logf_("KFRA Print Queue (lfrgui) " KFRA_VERSION ". Settings in %s", g_ini);
     load_ini();
     load_queue();
     {   /* command line: image files are added to the queue; --start starts it (handy for shortcuts) */

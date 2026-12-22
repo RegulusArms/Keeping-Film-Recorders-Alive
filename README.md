@@ -4,6 +4,17 @@
 
 *Preserving ancient technology from the time of the pyramids.*
 
+[![Release build](https://img.shields.io/github/actions/workflow/status/RegulusArms/Keeping-Film-Recorders-Alive/release.yml?branch=main&label=release%20build)](https://github.com/RegulusArms/Keeping-Film-Recorders-Alive/actions/workflows/release.yml?query=branch%3Amain)
+[![Dev build](https://img.shields.io/github/actions/workflow/status/RegulusArms/Keeping-Film-Recorders-Alive/release.yml?branch=DEV&label=dev%20build)](https://github.com/RegulusArms/Keeping-Film-Recorders-Alive/actions/workflows/release.yml?query=branch%3ADEV)
+[![Release](https://img.shields.io/github/v/release/RegulusArms/Keeping-Film-Recorders-Alive?include_prereleases&sort=semver)](https://github.com/RegulusArms/Keeping-Film-Recorders-Alive/releases)
+[![Runs on](https://img.shields.io/badge/runs%20on-Windows%20XP%20(32--bit)-0078D4?logo=windowsxp&logoColor=white)](lfrprint/README.md)
+[![Recorders](https://img.shields.io/badge/recorders-Lasergraphics%20LFR%20family-8A2BE2)](lfrprint/lfc/README.md)
+[![Plain C](https://img.shields.io/badge/plain%20C-mingw--w64-A8B9CC?logo=c&logoColor=white)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/github/license/RegulusArms/Keeping-Film-Recorders-Alive)](LICENSE)
+
+**Version 0.0.0-alpha.1.** First public release; an alpha, tested on one recorder, so expect rough
+edges ([changelog](CHANGELOG.md)).
+
 Open replacement software for film recorders whose makers and drivers are gone. The first family
 supported is the Lasergraphics LFR range (tested on a **Personal LFR Plus**, firmware 05.19); the
 protocol lives in its own module, so support for other recorders can be added. The original LFR
@@ -44,6 +55,8 @@ run on Windows XP (and would port to anything with a SCSI pass-through interface
 | [Film testing plan](lfrprint/FILM-TESTING-PLAN.md) | films in production today and the start table and offset for each |
 | [Film tables](lfrprint/lfc/README.md) | the free generic tables, film.ini, using the original tables, other recorder models |
 | [SCSI logger](scsilog/README.md) | `scsilog`: records every SCSI command a Windows program sends to the recorder, for debugging; decoder included |
+| [Contributing](CONTRIBUTING.md) | how to submit film tables, SCSI logs, bug reports and code; the GitHub issue forms |
+| [Changelog](CHANGELOG.md) | what changed in each version |
 
 ## Layout
 
@@ -57,6 +70,10 @@ run on Windows XP (and would port to anything with a SCSI pass-through interface
 | `docs/screenshots/` | the screenshots shown above |
 
 ## Building
+
+Ready-made builds are on the Releases page: `KFRA-WindowsXP.zip` has the programs, film tables and
+documents for the XP machine, `KFRA-TestImages.zip` the test slides; `dev-latest` is the newest build of
+the DEV branch.
 
 Cross-compiled on Linux with mingw-w64 (`i686-w64-mingw32-gcc`), statically linked, no runtime
 dependencies on the XP machine:
@@ -77,7 +94,8 @@ arrives as Win32 error 1117, not as a successful ioctl with status 2.
 
 Printing works on the real recorder. The calibration workflow is implemented and tested against the
 simulator; the first calibration roll (Fujifilm 400) has been exposed and is waiting for development.
-Supported so far: the Lasergraphics LFR family. Other recorder families are welcome as contributions.
+Supported so far: the Lasergraphics LFR family. Other recorder families, calibrated film tables and
+SCSI logs are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the issue forms.
 
 ## Licence and credits
 

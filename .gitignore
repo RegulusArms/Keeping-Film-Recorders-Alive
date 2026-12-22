@@ -63,3 +63,6 @@ wineprefix/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- release packaging output ----
+dist/

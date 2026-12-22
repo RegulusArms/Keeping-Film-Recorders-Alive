@@ -1,6 +1,6 @@
 # scsilog — SCSI pass-through logger for Windows XP
 
-[KFRA home](../README.md) · [Program guide](../lfrprint/README.md) · [Calibrating a new film](../lfrprint/CALIBRATION.md) · [Film testing plan](../lfrprint/FILM-TESTING-PLAN.md) · [Film tables](../lfrprint/lfc/README.md) · **SCSI logger**
+[KFRA home](../README.md) · [Program guide](../lfrprint/README.md) · [Calibrating a new film](../lfrprint/CALIBRATION.md) · [Film testing plan](../lfrprint/FILM-TESTING-PLAN.md) · [Film tables](../lfrprint/lfc/README.md) · **SCSI logger** · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)
 
 A small debugging aid: it records every SCSI command a Windows program sends to a device, with
 the data that went each way, in a plain text file. Use it when a recorder does not answer, when
@@ -85,4 +85,4 @@ look through one before posting it.
 
 ---
 
-[KFRA home](../README.md) · [Program guide](../lfrprint/README.md) · [Calibrating a new film](../lfrprint/CALIBRATION.md) · [Film testing plan](../lfrprint/FILM-TESTING-PLAN.md) · [Film tables](../lfrprint/lfc/README.md) · **SCSI logger**
+[KFRA home](../README.md) · [Program guide](../lfrprint/README.md) · [Calibrating a new film](../lfrprint/CALIBRATION.md) · [Film testing plan](../lfrprint/FILM-TESTING-PLAN.md) · [Film tables](../lfrprint/lfc/README.md) · **SCSI logger** · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)

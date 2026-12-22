@@ -1,6 +1,6 @@
 # Film tables
 
-[KFRA home](../../README.md) · [Program guide](../README.md) · [Calibrating a new film](../CALIBRATION.md) · [Film testing plan](../FILM-TESTING-PLAN.md) · **Film tables** · [SCSI logger](../../scsilog/README.md)
+[KFRA home](../../README.md) · [Program guide](../README.md) · [Calibrating a new film](../CALIBRATION.md) · [Film testing plan](../FILM-TESTING-PLAN.md) · **Film tables** · [SCSI logger](../../scsilog/README.md) · [Contributing](../../CONTRIBUTING.md) · [Changelog](../../CHANGELOG.md)
 
 A film table (`.LFC`) tells the program how to expose one film stock on one recorder model: a tone
 curve per colour and the exposure words. `film.ini` lists which tables belong to which recorder.
@@ -63,4 +63,4 @@ Tables made by the calibration run (`CAL_*`, the fitted film tables) are written
 
 ---
 
-[KFRA home](../../README.md) · [Program guide](../README.md) · [Calibrating a new film](../CALIBRATION.md) · [Film testing plan](../FILM-TESTING-PLAN.md) · **Film tables** · [SCSI logger](../../scsilog/README.md)
+[KFRA home](../../README.md) · [Program guide](../README.md) · [Calibrating a new film](../CALIBRATION.md) · [Film testing plan](../FILM-TESTING-PLAN.md) · **Film tables** · [SCSI logger](../../scsilog/README.md) · [Contributing](../../CONTRIBUTING.md) · [Changelog](../../CHANGELOG.md)

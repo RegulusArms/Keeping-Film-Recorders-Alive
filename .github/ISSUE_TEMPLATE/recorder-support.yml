@@ -1,0 +1,58 @@
+name: Recorder support / SCSI log
+description: Help add or verify a recorder model with an identity string, model code and a SCSI log
+title: "[Recorder] "
+labels: ["recorder support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for a recorder that is not yet supported or verified, or when a supported one
+        behaves differently from what the program expects. The two most useful things are the
+        output of `lfrprint identify` and a SCSI log. The SCSI logger in `scsilog/` records what
+        any Windows program sends to the recorder, and `lfrprint`/`lfrgui` write the same format
+        with their trace option. A log of one short job is enough; set `SCSILOG_MAX=512` to keep
+        raster data out of it. Logs can contain file names and paths from your machine, so look
+        through them before attaching.
+  - type: input
+    id: recorder
+    attributes:
+      label: Recorder
+      description: Maker, model, firmware or label on the back, camera back fitted
+      placeholder: "Lasergraphics Mark III DPM, 35 mm back"
+    validations:
+      required: true
+  - type: textarea
+    id: identify
+    attributes:
+      label: Output of `lfrprint identify` (or `lfrprint scan`)
+      description: Paste the whole output, including the identity string, model code and capability bits
+      render: text
+  - type: input
+    id: adapter
+    attributes:
+      label: SCSI adapter and Windows version
+      placeholder: "AdvanSys ABP-915, Windows XP SP3"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: What works
+      options:
+        - Not found on the SCSI bus
+        - Found, identify works, printing fails
+        - Prints, but the frame is wrong (geometry, colour, advance)
+        - Prints correctly, just confirming a new model
+        - Different recorder family entirely (not Lasergraphics)
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: SCSI log
+      description: Attach the log file (zip it) or paste the relevant part. Say which program produced it and what you did while it ran (one 2K frame, a communication test, ...)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Error messages, status texts, what the recorder's own display said, photos of the result

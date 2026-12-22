@@ -1,6 +1,6 @@
 # Calibrating a new film stock
 
-[KFRA home](../README.md) · [Program guide](README.md) · **Calibrating a new film** · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+[KFRA home](../README.md) · [Program guide](README.md) · **Calibrating a new film** · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md) · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)
 
 The recorder knows nothing about film. Everything that makes a slide or negative come out right
 is in the film table (.LFC): a tone curve per colour and three exposure words (DPM intensity for
@@ -82,4 +82,4 @@ new film's name on it. A second, finer round (e.g. +-1/3 stop) can be run with t
 
 ---
 
-[KFRA home](../README.md) · [Program guide](README.md) · **Calibrating a new film** · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+[KFRA home](../README.md) · [Program guide](README.md) · **Calibrating a new film** · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md) · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)

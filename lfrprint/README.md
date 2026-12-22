@@ -1,6 +1,6 @@
 # lfrprint — print software for film recorders
 
-[KFRA home](../README.md) · **Program guide** · [Calibrating a new film](CALIBRATION.md) · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+[KFRA home](../README.md) · **Program guide** · [Calibrating a new film](CALIBRATION.md) · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md) · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)
 
 Part of **KFRA — Keeping Film Recorders Alive**.
 
@@ -63,6 +63,8 @@ original drivers report.
 
 ## Command line (lfrprint.exe)
 
+`lfrprint version` prints the program version (also the first line of its usage text and of lfrgui's log).
+
     lfrprint scan                         list SCSI devices on all ports, marks the recorder
     lfrprint identify --port 2 --target 4 firmware, model code, capabilities, buffer size
     lfrprint lfcinfo lfc\J35ELIT2.LFC     show a film calibration table
@@ -119,4 +121,4 @@ every SCSI command with its data.
 
 ---
 
-[KFRA home](../README.md) · **Program guide** · [Calibrating a new film](CALIBRATION.md) · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+[KFRA home](../README.md) · **Program guide** · [Calibrating a new film](CALIBRATION.md) · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md) · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)

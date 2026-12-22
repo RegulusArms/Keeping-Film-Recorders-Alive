@@ -31,9 +31,11 @@
 #include "lut.h"
 #include "label.h"
 #include "cal.h"
+#include "version.h"
 
 static void usage(void) {
-    fputs("usage: lfrprint scan [--port N]\n"
+    fputs("lfrprint " KFRA_VERSION " (KFRA - Keeping Film Recorders Alive)\n"
+          "usage: lfrprint scan [--port N]\n"
           "       lfrprint identify [--port N] [--target N]\n"
           "       lfrprint lfcinfo FILE.LFC\n"
           "       lfrprint print IMAGE --lfc FILE.LFC [--res 2k|4k|8k|16k] [--port N] [--target N]\n"
@@ -42,7 +44,8 @@ static void usage(void) {
           "                [--trace FILE] [--sim PREFIX] [--save-ppm FILE]\n"
           "       lfrprint cal plan --lfc lfc\\BASE.LFC --name NAME [--stops S] [--center R,G,B] [--stages exp,col,gam] [--res 4k] IMAGE\n"
           "       lfrprint cal print lfc\\CAL_NAME.plan [--port N --target N] [--trace FILE] [--sim PREFIX]\n"
-          "       lfrprint cal fit lfc\\CAL_NAME.plan --good 4,13,19 --name \"Display name\" [--out-file FILE.lfc] [--filmini lfc\\film.ini]\n", stderr);
+          "       lfrprint cal fit lfc\\CAL_NAME.plan --good 4,13,19 --name \"Display name\" [--out-file FILE.lfc] [--filmini lfc\\film.ini]\n"
+          "       lfrprint version\n", stderr);
 }
 
 typedef struct {
@@ -296,6 +299,7 @@ static int cmd_cal_fit(const opts *o) {
 int main(int argc, char **argv) {
     opts o;
     if (argc < 2) { usage(); return 2; }
+    if (!strcmp(argv[1], "version") || !strcmp(argv[1], "--version")) { printf("lfrprint %s\n", KFRA_VERSION); return 0; }
     if (!strcmp(argv[1], "lfcinfo")) { if (argc < 3) { usage(); return 2; } return cmd_lfcinfo(argv[2]); }
     if (!strcmp(argv[1], "cal")) {
         if (argc < 3 || parse_opts(argc - 3, argv + 3, &o) < 0) { usage(); return 2; }
