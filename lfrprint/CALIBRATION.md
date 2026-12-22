@@ -1,5 +1,7 @@
 # Calibrating a new film stock
 
+[KFRA home](../README.md) · [Program guide](README.md) · **Calibrating a new film** · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+
 The recorder knows nothing about film. Everything that makes a slide or negative come out right
 is in the film table (.LFC): a tone curve per colour and three exposure words (DPM intensity for
 red, green, blue). RasterPlus shipped tables for about 20 stocks of the late 1990s. For anything
@@ -13,7 +15,7 @@ a new table plus a film.ini entry. The new film then appears in the Film list li
 In the GUI pick the closest existing film as the base (same maker and type if possible: a Fuji
 negative table for a Fuji negative film, a Kodak slide table for a Kodak slide film), pick the
 resolution, then **Calibration...**. With no original tables, the base is **35mm KFRA generic
-start** (the free table in `lfc\`): it is set up for an ISO 100 colour negative, so the exposure
+start** (the free table for your recorder type in `lfc\`): it is set up for an ISO 100 colour negative, so the exposure
 offset is simply the ISO difference (ISO 400: -2, ISO 200: -1, ISO 50: +1). Slide film on the
 generic table: start at the same offsets and expect to need a second roll, because its curve shape
 is made for negatives.
@@ -77,3 +79,7 @@ new film's name on it. A second, finer round (e.g. +-1/3 stop) can be run with t
 * The gamma frames change only the curve shape, not the exposure.
 * CAL_* tables are temporary helpers; they can be deleted after the film is made. Plans are text.
 * Everything happens in the `lfc` folder next to film.ini. Back it up now and then.
+
+---
+
+[KFRA home](../README.md) · [Program guide](README.md) · **Calibrating a new film** · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)

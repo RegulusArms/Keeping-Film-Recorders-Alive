@@ -4,12 +4,13 @@
 
 *Preserving ancient technology from the time of the pyramids.*
 
-Open replacement software for the Lasergraphics LFR family of film recorders (tested on a
-**Personal LFR Plus**, firmware 05.19). The original drivers, WinRascol and the Graphx RasterPlus
-output module, are abandonware that only runs as a time-limited trial on Windows XP. This project
-recovered the recorder's SCSI protocol from SCSI captures of that software at work, and
-re-implements it as small, dependency-free C programs that run on Windows XP (and would port to
-anything with a SCSI pass-through interface).
+Open replacement software for film recorders whose makers and drivers are gone. The first family
+supported is the Lasergraphics LFR range (tested on a **Personal LFR Plus**, firmware 05.19); the
+protocol lives in its own module, so support for other recorders can be added. The original LFR
+drivers, WinRascol and the Graphx RasterPlus output module, are abandonware that only runs as a
+time-limited trial on Windows XP. This project recovered the recorder's SCSI protocol from SCSI
+captures of that software at work, and re-implements it as small, dependency-free C programs that
+run on Windows XP (and would port to anything with a SCSI pass-through interface).
 
 ## What works today
 
@@ -25,8 +26,8 @@ anything with a SCSI pass-through interface).
   completed list, log, frame labels.
 * **Film calibration** — a labelled test roll (exposure ladder, colour, gamma), then pick the good
   frames and the program writes a new film table + film.ini entry. Needed because no table exists
-  for any film made after about 2001. A free generic starting table is included, so calibration
-  works without the original software's tables.
+  for any film made after about 2001. A free generic starting table for every recorder type is
+  included, so calibration works without the original software's tables.
 
 <p align="center"><img src="docs/screenshots/lfrgui-calibration.png" alt="calibration window" width="604"></p>
 
@@ -34,12 +35,23 @@ anything with a SCSI pass-through interface).
 * **Test images** — 30 slides (`testimages/`) for judging exposure, colour, sharpness, registration
   and framing; `testimages/00_README.txt` says what each one checks.
 
+## Documents
+
+| Document | What it covers |
+|----------|----------------|
+| [Program guide](lfrprint/README.md) | folder layout on the XP machine, the print queue, the command line, films, test images, building |
+| [Calibrating a new film](lfrprint/CALIBRATION.md) | the test roll, reading the frames, making a film table from the good ones |
+| [Film testing plan](lfrprint/FILM-TESTING-PLAN.md) | films in production today and the start table and offset for each |
+| [Film tables](lfrprint/lfc/README.md) | the free generic tables, film.ini, using the original tables, other recorder models |
+| [SCSI logger](scsilog/README.md) | `scsilog`: records every SCSI command a Windows program sends to the recorder, for debugging; decoder included |
+
 ## Layout
 
 | Path | What |
 |------|------|
 | `lfrprint/` | the programs: `src/`, `Makefile`, `README.md` (usage), `CALIBRATION.md`, `FILM-TESTING-PLAN.md` |
-| `lfrprint/lfc/` | film tables: a free generic starting table and its film list are included; original tables go here too (see its README) |
+| `lfrprint/lfc/` | film tables: free generic starting tables for every recorder type and their film list are included; original tables go here too (see its README) |
+| `scsilog/` | the SCSI logger (hook DLL, launcher, log decoder) for debugging recorder problems |
 | `testimages/` | the 30 test slides, 4096x2731 PNG, 23 MB |
 | `KFRA.png` | the logo; `lfrprint/src/kfra.ico` is the program icon made from it |
 | `docs/screenshots/` | the screenshots shown above |
@@ -64,7 +76,8 @@ arrives as Win32 error 1117, not as a successful ioctl with status 2.
 ## Status
 
 Printing works on the real recorder. The calibration workflow is implemented and tested against the
-simulator; the first calibration roll (Fujifilm 400) is being exposed.
+simulator; the first calibration roll (Fujifilm 400) has been exposed and is waiting for development.
+Supported so far: the Lasergraphics LFR family. Other recorder families are welcome as contributions.
 
 ## Licence and credits
 

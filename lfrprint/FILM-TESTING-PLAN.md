@@ -1,5 +1,7 @@
 # Film testing plan — films in production (December 2026) and where to start each one
 
+[KFRA home](../README.md) · [Program guide](README.md) · [Calibrating a new film](CALIBRATION.md) · **Film testing plan** · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+
 The recorder's 24 film tables are from 1996–2001. None of today's films has a table, but every
 modern film has a close relative in the set, and the calibration run (CALIBRATION.md) corrects
 the rest: exposure in half-stop steps, colour in ±25 % steps, gamma in four steps. This document
@@ -38,7 +40,7 @@ a table applies. Do the first six first; they cover most of what gets loaded in 
 
 ## Colour negative (C-41)
 
-Without the original tables, use **35mm KFRA generic start** as the start table for every film
+Without the original tables, use **35mm KFRA generic start** (the one listed for your recorder type) as the start table for every film
 below, with offset = the film's speed relative to ISO 100 in stops (ISO 400: -2, 200: -1, 50: +1)
 and colour centre 100,100,100.
 
@@ -118,3 +120,7 @@ Amateur Photographer, best 35mm colour and B&W stocks; pellica.app, "Does Fujifi
 film? Discontinued films in 2026" (Fujifilm US list: Fujifilm 200, 400, Velvia 50, Velvia 100,
 Provia 100F, Acros II); Analog Photo Day, "Fujifilm film news, early 2026"; Wikipedia, Fujifilm
 Superia (discontinued 2024, replaced by Kodak-made Fujifilm 400). Reviewer lists, not sales data.
+
+---
+
+[KFRA home](../README.md) · [Program guide](README.md) · [Calibrating a new film](CALIBRATION.md) · **Film testing plan** · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)

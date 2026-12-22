@@ -1,11 +1,14 @@
-# lfrprint — print software for Lasergraphics LFR film recorders
+# lfrprint — print software for film recorders
+
+[KFRA home](../README.md) · **Program guide** · [Calibrating a new film](CALIBRATION.md) · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
 
 Part of **KFRA — Keeping Film Recorders Alive**.
 
 Replacement for abandoned film recorder drivers. Plain C, two programs, no installer,
 no services, runs on Windows XP (32-bit) and talks to the recorder through the standard Windows
-SCSI pass-through interface on any adapter Windows can see (tested: Personal LFR Plus, firmware
-05.19, AdvanSys ABP-915).
+SCSI pass-through interface on any adapter Windows can see. The recorder protocol is kept in its own
+module so that other recorder families can be added; the first one supported is the Lasergraphics
+LFR family (tested: Personal LFR Plus, firmware 05.19, AdvanSys ABP-915).
 
 * `lfrgui.exe`   — the print queue (window). The normal way to print.
 * `lfrprint.exe` — command-line tool: scan, identify, inspect film tables, print one image.
@@ -20,7 +23,7 @@ those captures; their non-default values have not yet been exposed on film.
 ## Folder layout on the XP machine
 
     lfrgui.exe  lfrprint.exe  README.txt
-    lfc\film.ini  lfc\*.lfc         film list and tables (the free generic table is included; original tables go here too)
+    lfc\film.ini  lfc\*.lfc         film list and tables (free generic tables for every recorder type are included; original tables go here too)
     lfrgui.ini  lfrgui-queue.txt   written by the GUI (settings, pending queue)
 
 Put the folder anywhere (e.g. `C:\lfr`). Close RasterPlus and WinRascol first: only one program may
@@ -79,8 +82,9 @@ resolution (4096x2731 for 4K) with a triangle filter.
 
 Every film stock needs its `.LFC` table for the recorder model (prefix J = model 1008 = Personal LFR
 Plus); film.ini says which tables belong to which recorder and gives their default balance/gamma.
-The repository ships one free table, `lfc\KFRA_generic.lfc`, listed in the default `lfc\film.ini`.
-It is a neutral starting point for a calibration roll, not a finished film. The **film.ini...**
+The repository ships a free generic table for every recorder type (`lfc\KFRA_generic*.lfc`), each
+listed in its recorder's section of the default `lfc\film.ini`. They are neutral starting points for
+a calibration roll, not finished films. The **film.ini...**
 button opens any `.ini` film list, so the original list can sit in the same folder under another
 name; see `lfc\README.md`. The
 table's curve for the chosen resolution is the LUT the recorder gets; the DPM intensity words are
@@ -104,10 +108,15 @@ one checks.
 
     make            # build/lfrprint.exe, build/lfrgui.exe (mingw-w64, static), build/lfrprint-linux (simulator only)
 
-Sources: `src/lfr_dev.c` transport (pass-through, simulator, tracing), `src/lfr_proto.c` protocol
-and job sequence, `src/lfc.c` table reader, `src/filmini.c` film.ini, `src/lut.c` LUT and
+Sources: `src/lfr_dev.c` transport (pass-through, simulator, tracing), `src/lfr_proto.c` the LFR
+protocol and job sequence (another recorder family would get its own module beside it, plus a table
+format if it has one), `src/lfc.c` table reader, `src/filmini.c` film.ini, `src/lut.c` LUT and
 balance math, `src/packbits.c` raster encoder, `src/image.c` loader/resampler, `src/lfrprint.c`
 command line, `src/lfrgui.c` the window, `src/cal.c` calibration plans/fit/table writer, `src/label.c` + `src/font_bitmap.h` frame labels. `src/selftest.c` (PackBits round trip) and `src/luttest.c`
 (LUT dump) are stand-alone checks. `third_party/stb_image.h` is public domain (nothings/stb v2.34).
 Simulated runs: `LFRGUI_SIM=prefix lfrgui.exe` or `lfrprint ... --sim prefix`; `--trace` writes
 every SCSI command with its data.
+
+---
+
+[KFRA home](../README.md) · **Program guide** · [Calibrating a new film](CALIBRATION.md) · [Film testing plan](FILM-TESTING-PLAN.md) · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)

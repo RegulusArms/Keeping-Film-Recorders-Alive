@@ -22,7 +22,7 @@ ghidra/
 lfrprint/lfc/*
 !lfrprint/lfc/README.md
 !lfrprint/lfc/film.ini
-!lfrprint/lfc/KFRA_generic.lfc
+!lfrprint/lfc/KFRA_generic*.lfc
 !lfrprint/lfc/make_generic_lfc.py
 
 # ---- scratch image dumps ----
