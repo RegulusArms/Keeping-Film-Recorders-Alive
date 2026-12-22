@@ -1,6 +1,7 @@
 # Builds the Windows XP programs (lfrprint, lfrgui, scsilog) with mingw-w64 on Ubuntu, checks them against the
-# simulator, and packs them into zips (.github/package.sh).
-#   push to dev           → replaces the "dev-latest" pre-release (one release, its files updated each time)
+# simulator, and packs them (.github/package.sh) into KFRA-WindowsXP.zip, KFRA-TestImages.zip, the two bare .exe
+# files and SHA256SUMS.txt; the file names carry no version, the release does.
+#   push to DEV           → replaces the "dev-latest" pre-release (one release, its files updated each time)
 #   pull request to main  → build only (the zips are kept as workflow artifacts)
 #   push to main (merge)  → release v<KFRA_VERSION from lfrprint/Makefile>, unless that tag exists already
 # A push or pull request that only changes Markdown files, the documentation pictures or the issue forms doesn't
@@ -52,7 +53,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 binutils-mingw-w64-i686 make python3 zip
 
       - name: Build, check and pack
-        run: .github/package.sh "${{ steps.ver.outputs.suffix }}"
+        run: .github/package.sh
 
       - uses: actions/upload-artifact@v7
         with:
@@ -81,7 +82,7 @@ jobs:
           gh release delete dev-latest --cleanup-tag --yes || true
           gh release create dev-latest dist/* --prerelease --target "$GITHUB_SHA" \
             --title "Development build ($VERSION, run $GITHUB_RUN_NUMBER)" \
-            --notes "Latest build of the dev branch, commit $GITHUB_SHA. Replaced on every push to dev. The -winxp.zip holds the programs, film tables and documents; the -testimages.zip the test slides; the .exe files are the programs alone."
+            --notes "Latest build of the DEV branch, commit $GITHUB_SHA. Replaced on every push to DEV. KFRA-WindowsXP.zip holds the programs, film tables and documents; KFRA-TestImages.zip the test slides; the .exe files are the programs alone."
 
       - name: Release
         if: github.ref == 'refs/heads/main'
@@ -98,5 +99,5 @@ jobs:
           [[ "$TAG" == *-* ]] && prerelease=(--prerelease)   # 0.0.0-alpha.1, -beta.2 …
           gh release create "$TAG" dist/* "${prerelease[@]}" --target "$GITHUB_SHA" \
             --title "KFRA $VERSION" \
-            --notes "See CHANGELOG.md for what changed. The -winxp.zip holds the programs, film tables and documents for the XP machine; the -testimages.zip the 30 test slides; the .exe files are the programs alone." \
+            --notes "See CHANGELOG.md for what changed. KFRA-WindowsXP.zip holds the programs, film tables and documents for the XP machine; KFRA-TestImages.zip the 30 test slides; the .exe files are the programs alone." \
             --generate-notes

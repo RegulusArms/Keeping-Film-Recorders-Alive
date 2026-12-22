@@ -43,9 +43,9 @@ look through the log before attaching it: it can contain file names and paths fr
 
 ## Builds and releases
 
-GitHub Actions builds every push to `dev` and `main` and every pull request to `main`
+GitHub Actions builds every push to `DEV` and `main` and every pull request to `main`
 (`.github/workflows/release.yml`, which runs `.github/package.sh`; run that script locally to check a
-change the same way). A push to `dev` replaces the **dev-latest** pre-release, so testers always have the
+change the same way). A push to `DEV` replaces the **dev-latest** pre-release, so testers always have the
 newest build; a merge into `main` publishes release `v<version>` with the zips and the two `.exe` files
 attached, once per version. Changes to Markdown files or documentation pictures alone do not start a build.
 

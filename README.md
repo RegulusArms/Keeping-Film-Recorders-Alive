@@ -4,6 +4,14 @@
 
 *Preserving ancient technology from the time of the pyramids.*
 
+[![Release build](https://img.shields.io/github/actions/workflow/status/RegulusArms/Keeping-Film-Recorders-Alive/release.yml?branch=main&label=release%20build)](https://github.com/RegulusArms/Keeping-Film-Recorders-Alive/actions/workflows/release.yml?query=branch%3Amain)
+[![Dev build](https://img.shields.io/github/actions/workflow/status/RegulusArms/Keeping-Film-Recorders-Alive/release.yml?branch=DEV&label=dev%20build)](https://github.com/RegulusArms/Keeping-Film-Recorders-Alive/actions/workflows/release.yml?query=branch%3ADEV)
+[![Release](https://img.shields.io/github/v/release/RegulusArms/Keeping-Film-Recorders-Alive?include_prereleases&sort=semver)](https://github.com/RegulusArms/Keeping-Film-Recorders-Alive/releases)
+[![Runs on](https://img.shields.io/badge/runs%20on-Windows%20XP%20(32--bit)-0078D4?logo=windowsxp&logoColor=white)](lfrprint/README.md)
+[![Recorders](https://img.shields.io/badge/recorders-Lasergraphics%20LFR%20family-8A2BE2)](lfrprint/lfc/README.md)
+[![Plain C](https://img.shields.io/badge/plain%20C-mingw--w64-A8B9CC?logo=c&logoColor=white)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/github/license/RegulusArms/Keeping-Film-Recorders-Alive)](LICENSE)
+
 **Version 0.0.0-alpha.1.** First public release; an alpha, tested on one recorder, so expect rough
 edges ([changelog](CHANGELOG.md)).
 
@@ -63,8 +71,9 @@ run on Windows XP (and would port to anything with a SCSI pass-through interface
 
 ## Building
 
-Ready-made builds are on the Releases page: the `-winxp.zip` has the programs, film tables and
-documents for the XP machine, `dev-latest` is the newest build of the dev branch.
+Ready-made builds are on the Releases page: `KFRA-WindowsXP.zip` has the programs, film tables and
+documents for the XP machine, `KFRA-TestImages.zip` the test slides; `dev-latest` is the newest build of
+the DEV branch.
 
 Cross-compiled on Linux with mingw-w64 (`i686-w64-mingw32-gcc`), statically linked, no runtime
 dependencies on the XP machine:
