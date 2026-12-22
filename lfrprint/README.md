@@ -20,7 +20,7 @@ those captures; their non-default values have not yet been exposed on film.
 ## Folder layout on the XP machine
 
     lfrgui.exe  lfrprint.exe  README.txt
-    lfc\film.ini  lfc\J*.LFC        film tables for the Personal LFR Plus (copied from RasterPlus' Lsrgrfx folder)
+    lfc\film.ini  lfc\*.lfc         film list and tables (the free generic table is included; original tables go here too)
     lfrgui.ini  lfrgui-queue.txt   written by the GUI (settings, pending queue)
 
 Put the folder anywhere (e.g. `C:\lfr`). Close RasterPlus and WinRascol first: only one program may
@@ -79,10 +79,10 @@ resolution (4096x2731 for 4K) with a triangle filter.
 
 Every film stock needs its `.LFC` table for the recorder model (prefix J = model 1008 = Personal LFR
 Plus); film.ini says which tables belong to which recorder and gives their default balance/gamma.
-The repository ships one free table, `lfc\KFRA_generic.lfc`, with its own list `lfc\kfra-film.ini`,
-which the programs use when no `film.ini` is present. It is a neutral starting point for a
-calibration roll, not a finished film; see `lfc\README.md` for how it relates to the original
-tables. The
+The repository ships one free table, `lfc\KFRA_generic.lfc`, listed in the default `lfc\film.ini`.
+It is a neutral starting point for a calibration roll, not a finished film. The **film.ini...**
+button opens any `.ini` film list, so the original list can sit in the same folder under another
+name; see `lfc\README.md`. The
 table's curve for the chosen resolution is the LUT the recorder gets; the DPM intensity words are
 scaled by the balance; gamma re-maps the curve input, both matching SCSI captures of the original
 software.

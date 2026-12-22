@@ -142,7 +142,7 @@ static void read_settings(job_settings *s) {
 }
 static int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
 static int validate_settings(job_settings *s, char *why) {
-    if (!s->lfc_file[0]) { strcpy(why, "No film selected. Choose film.ini and a film first."); return 0; }
+    if (!s->lfc_file[0]) { strcpy(why, "No film selected. Load a film list and choose a film first."); return 0; }
     if (s->balance[0] < 25 || s->balance[0] > 400 || s->balance[1] < 25 || s->balance[1] > 400 || s->balance[2] < 25 || s->balance[2] > 400) { strcpy(why, "Balance values must be 25..400 (100 = film default)."); return 0; }
     if (s->gamma < 145 || s->gamma > 7000) { strcpy(why, "Gamma must be 145..7000 (500 = film default)."); return 0; }
     return 1;
@@ -468,7 +468,7 @@ static void cmd_start(void) {
     int i, pending = 0;
     for (i = 0; i < g_nitems; i++) if (g_items[i].state == ST_PENDING) pending++;
     if (!pending) { logf_("nothing to print: add images first"); return; }
-    if (!g_fi_ok) { MessageBoxA(g_main, "No film.ini loaded. Click 'film.ini...' and pick the Lsrgrfx\\film.ini (a copy is in the lfc folder).", APP_TITLE, MB_ICONWARNING); return; }
+    if (!g_fi_ok) { MessageBoxA(g_main, "No film list loaded. Click 'film.ini...' and pick one: lfc\\film.ini next to this program, or any other .ini film list.", APP_TITLE, MB_ICONWARNING); return; }
     g_running = 1; g_stop_requested = 0; EnableWindow(C(ID_START), FALSE); EnableWindow(C(ID_STOP), TRUE); EnableWindow(C(ID_ABORT), TRUE);
     logf_("queue started: %d image%s", pending, pending == 1 ? "" : "s"); status("queue running");
     save_ini(); start_next();
@@ -518,9 +518,9 @@ static void cmd_detect(void) {
     status("ready");
 }
 static void cmd_pick_filmini(void) {
-    OPENFILENAMEA ofn; char buf[MAX_PATH] = "film.ini";
+    OPENFILENAMEA ofn; char buf[MAX_PATH] = ""; char initdir[MAX_PATH];
     memset(&ofn, 0, sizeof ofn); ofn.lStructSize = sizeof ofn; ofn.hwndOwner = g_main; ofn.lpstrFile = buf; ofn.nMaxFile = sizeof buf;
-    ofn.lpstrFilter = "film.ini\0film.ini\0All files\0*.*\0"; ofn.Flags = OFN_FILEMUSTEXIST | OFN_HIDEREADONLY; ofn.lpstrTitle = "Locate film.ini (the .LFC tables must be in the same folder)";
+    ofn.lpstrFilter = "Film lists (*.ini)\0*.ini\0All files\0*.*\0"; ofn.Flags = OFN_FILEMUSTEXIST | OFN_HIDEREADONLY; ofn.lpstrTitle = "Choose a film list (.ini); its .LFC tables must be in the same folder"; if (g_fi_ok) strcpy(initdir, g_fi.dir); else snprintf(initdir, sizeof initdir, "%s\\lfc", g_exe_dir); ofn.lpstrInitialDir = initdir;
     if (GetOpenFileNameA(&ofn)) { load_filmini(buf); save_ini(); }
 }
 
@@ -581,7 +581,7 @@ static void cal_make(void) {
     {   char outfile[64], tmp[64]; char *t;
         strncpy(tmp, newname, sizeof tmp - 1); tmp[sizeof tmp - 1] = 0; for (t = tmp; *t; t++) if (!isalnum((unsigned char)*t)) *t = '_';
         snprintf(outfile, sizeof outfile, "J35cal_%.40s.lfc", tmp);
-        snprintf(inipath, sizeof inipath, "%s\\film.ini", g_fi.dir);
+        strcpy(inipath, g_filmini_path);   /* append to the list that is loaded, whatever its name */
         if (cal_write_film(&p, &r, newname, outfile, inipath, err, sizeof err) < 0) { MessageBoxA(g_cal, err, APP_TITLE, MB_ICONERROR); return; }
         snprintf(msg, sizeof msg, "Made %s: exposure x %.2f / %.2f / %.2f versus %s (%+.2f / %+.2f / %+.2f stops), gamma %d baked in. film list updated (old copy kept as .bak). \"%s\" is now in the Film list with defaults 100/100/100 and 500.",
                  outfile, r.factor[0], r.factor[1], r.factor[2], p.base, log(r.factor[0]) / log(2), log(r.factor[1]) / log(2), log(r.factor[2]) / log(2), r.gamma, newname);
@@ -640,7 +640,7 @@ static LRESULT CALLBACK cal_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
 static void cal_open(void) {
     RECT r; int x, y;
     if (g_cal) { SetForegroundWindow(g_cal); return; }
-    if (!g_fi_ok) { MessageBoxA(g_main, "Load film.ini first (the calibration tables are written next to it).", APP_TITLE, MB_ICONWARNING); return; }
+    if (!g_fi_ok) { MessageBoxA(g_main, "Load a film list first (the calibration tables are written next to it).", APP_TITLE, MB_ICONWARNING); return; }
     GetWindowRect(g_main, &r); x = r.left + 60; y = r.top + 60;
     CreateWindowExA(WS_EX_DLGMODALFRAME, "LfrCalWin", "Film calibration", WS_CAPTION | WS_SYSMENU | WS_POPUP | WS_VISIBLE, x, y, 610, 530, g_main, NULL, g_hinst, NULL);
     EnableWindow(g_main, FALSE);
@@ -836,8 +836,8 @@ static void load_ini(void) {
     char b[MAX_PATH]; int i;
     set_int(ID_PORT, GetPrivateProfileIntA("settings", "port", 2, g_ini)); set_int(ID_TARGET, GetPrivateProfileIntA("settings", "target", 4, g_ini));
     GetPrivateProfileStringA("settings", "filmini", "", b, sizeof b, g_ini);
-    if (!b[0] || GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) { snprintf(b, sizeof b, "%s\\lfc\\film.ini", g_exe_dir); if (GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) { snprintf(b, sizeof b, "%s\\lfc\\kfra-film.ini", g_exe_dir); if (GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) b[0] = 0; } }   /* no vendor film.ini: fall back to the free list */
-    if (b[0]) load_filmini(b); else { logf_("film.ini not found: click 'film.ini...' and pick it (RasterPlus keeps it in Lsrgrfx\\film.ini; a copy is in the lfc folder next to this program)"); fill_film_combo(); }
+    if (!b[0] || GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) { snprintf(b, sizeof b, "%s\\lfc\\film.ini", g_exe_dir); if (GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) b[0] = 0; }
+    if (b[0]) load_filmini(b); else { logf_("no film list found: click 'film.ini...' and pick one (lfc\\film.ini next to this program, or RasterPlus' Lsrgrfx\\film.ini)"); fill_film_combo(); }
     GetPrivateProfileStringA("settings", "film", "", b, sizeof b, g_ini);
     if (b[0]) { int idx = (int)SendMessageA(C(ID_FILM), CB_FINDSTRINGEXACT, (WPARAM)-1, (LPARAM)b); if (idx >= 0) { SendMessageA(C(ID_FILM), CB_SETCURSEL, idx, 0); film_changed(1); } }
     { int res = GetPrivateProfileIntA("settings", "res", 1, g_ini), n = (int)SendMessageA(C(ID_RES), CB_GETCOUNT, 0, 0); for (i = 0; i < n; i++) if (SendMessageA(C(ID_RES), CB_GETITEMDATA, i, 0) == res) SendMessageA(C(ID_RES), CB_SETCURSEL, i, 0); }
