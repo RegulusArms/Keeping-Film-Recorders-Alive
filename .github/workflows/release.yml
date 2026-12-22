@@ -43,6 +43,11 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "suffix=$suffix" >> "$GITHUB_OUTPUT"
 
+      - name: Use Ubuntu's own archive
+        # the runners' apt points at Azure's mirror (in sources.list, ubuntu.sources or apt-mirrors.txt, depending on
+        # the image), which has been very slow: swap it for archive.ubuntu.com before installing anything
+        run: grep -rl azure.archive.ubuntu.com /etc/apt | xargs -r sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g'
+
       - name: Install the cross compiler
         run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 binutils-mingw-w64-i686 make python3 zip
 
