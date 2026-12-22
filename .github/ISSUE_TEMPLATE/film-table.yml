@@ -1,0 +1,76 @@
+name: Film table submission
+description: Share a film table (.LFC) you calibrated with KFRA so others can start from it
+title: "[Film table] "
+labels: ["film table"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A table calibrated on real film is the most useful thing anyone can contribute.
+        Attach the `.LFC` file (zip it if GitHub refuses the extension) together with the
+        `film.ini` line the calibration run wrote. Only submit tables you made yourself with the
+        calibration run or by hand; tables that came with other software are copyrighted and
+        cannot be included.
+  - type: input
+    id: film
+    attributes:
+      label: Film
+      description: Maker, name, speed, type (negative / slide / black and white), and the year or batch if known
+      placeholder: "Fujifilm 400, ISO 400 colour negative, 2026 batch"
+    validations:
+      required: true
+  - type: input
+    id: recorder
+    attributes:
+      label: Recorder type and model code
+      description: As `lfrprint identify` prints it
+      placeholder: "Personal LFR Plus, model 1008, firmware 05.19"
+    validations:
+      required: true
+  - type: dropdown
+    id: resolution
+    attributes:
+      label: Resolutions in the table
+      multiple: true
+      options:
+        - 2K
+        - 4K
+        - 8K
+        - 16K
+    validations:
+      required: true
+  - type: textarea
+    id: process
+    attributes:
+      label: How it was made
+      description: Base table and exposure offset of the calibration run, lab and process (C-41, E-6, home developed), scanner or how the frames were judged, how many rolls
+      placeholder: |
+        Base: 35mm KFRA generic start, offset -2 stops, 4K. Developed C-41 at a lab, scanned on a
+        flatbed. Good frames 5, 10, 13, 15, 17. One roll.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: How well does it print?
+      description: What looks right, what still needs work (colour casts, blocked shadows, grain), what balance or gamma you use on top
+    validations:
+      required: true
+  - type: textarea
+    id: filmini
+    attributes:
+      label: film.ini line
+      description: The `FilmN=` line the calibration run added
+      render: ini
+  - type: textarea
+    id: samples
+    attributes:
+      label: Sample scans (optional)
+      description: Drag in one or two scans of frames printed with this table, ideally one of the test images from `testimages/`
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I made this table myself (with the KFRA calibration run or by hand) and agree to it being included in this repository under the MIT licence
+          required: true

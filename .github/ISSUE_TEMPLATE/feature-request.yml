@@ -1,0 +1,39 @@
+name: Feature request
+description: Something the programs should do, or do differently
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: Describe the result you want, not only the mechanism
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why, and how do you do it today?
+      description: The workflow it would help with, and the workaround if any
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Print queue (lfrgui)
+        - Command line (lfrprint)
+        - Calibration
+        - Film tables
+        - New recorder family
+        - Other platforms (Windows 7/10, Linux)
+        - Documentation
+        - Other
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can test it on my recorder
+        - label: I can work on it

@@ -1,6 +1,6 @@
 # Film testing plan — films in production (December 2026) and where to start each one
 
-[KFRA home](../README.md) · [Program guide](README.md) · [Calibrating a new film](CALIBRATION.md) · **Film testing plan** · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+[KFRA home](../README.md) · [Program guide](README.md) · [Calibrating a new film](CALIBRATION.md) · **Film testing plan** · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md) · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)
 
 The recorder's 24 film tables are from 1996–2001. None of today's films has a table, but every
 modern film has a close relative in the set, and the calibration run (CALIBRATION.md) corrects
@@ -123,4 +123,4 @@ Superia (discontinued 2024, replaced by Kodak-made Fujifilm 400). Reviewer lists
 
 ---
 
-[KFRA home](../README.md) · [Program guide](README.md) · [Calibrating a new film](CALIBRATION.md) · **Film testing plan** · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md)
+[KFRA home](../README.md) · [Program guide](README.md) · [Calibrating a new film](CALIBRATION.md) · **Film testing plan** · [Film tables](lfc/README.md) · [SCSI logger](../scsilog/README.md) · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)

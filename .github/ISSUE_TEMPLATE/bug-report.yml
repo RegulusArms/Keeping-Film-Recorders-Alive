@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in lfrprint, lfrgui or the calibration run does not work as described
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program
+      options:
+        - lfrgui (print queue)
+        - lfrprint (command line)
+        - Calibration run (cal plan / print / fit, or the calibration window)
+        - Film tables / film.ini
+        - scsilog
+        - Build
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or build date
+      description: Date of the .exe (file properties), or the commit if you built it yourself
+  - type: input
+    id: setup
+    attributes:
+      label: Recorder, adapter, Windows version
+      placeholder: "Personal LFR Plus 05.19, AdvanSys ABP-915, Windows XP SP3"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead. Paste status messages exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log, trace or screenshot
+      description: The lfrgui log pane text, a `--trace` file (zip it), or a screenshot. For a frame that came out wrong, a photo or scan of it helps.
+  - type: textarea
+    id: files
+    attributes:
+      label: Files involved
+      description: Image (format and size), film table, film.ini line, calibration plan, if relevant

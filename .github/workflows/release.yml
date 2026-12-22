@@ -1,0 +1,97 @@
+# Builds the Windows XP programs (lfrprint, lfrgui, scsilog) with mingw-w64 on Ubuntu, checks them against the
+# simulator, and packs them into zips (.github/package.sh).
+#   push to dev           → replaces the "dev-latest" pre-release (one release, its files updated each time)
+#   pull request to main  → build only (the zips are kept as workflow artifacts)
+#   push to main (merge)  → release v<KFRA_VERSION from lfrprint/Makefile>, unless that tag exists already
+# A push or pull request that only changes Markdown files, the documentation pictures or the issue forms doesn't
+# start it at all (the documents are packed into the zips, but a release needs a version bump, which changes the
+# Makefile).
+name: Build and release
+
+on:
+  push:
+    branches: [dev, DEV, main]
+    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**', '.github/PULL_REQUEST_TEMPLATE.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**', '.github/PULL_REQUEST_TEMPLATE.md']
+  workflow_dispatch:   # run by hand from the Actions tab, whatever changed
+
+permissions:
+  contents: write   # to create releases and tags
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}   # never stop a release halfway
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Version
+        id: ver
+        shell: bash
+        run: |
+          version=$(sed -n 's/^KFRA_VERSION = \(.*\)$/\1/p' lfrprint/Makefile)
+          [[ -n "$version" ]] || { echo "KFRA_VERSION not found in lfrprint/Makefile" >&2; exit 1; }
+          suffix=
+          [[ "$GITHUB_REF" == refs/heads/main ]] || suffix="-dev${GITHUB_RUN_NUMBER}.g${GITHUB_SHA::7}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "suffix=$suffix" >> "$GITHUB_OUTPUT"
+
+      - name: Install the cross compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 binutils-mingw-w64-i686 make python3 zip
+
+      - name: Build, check and pack
+        run: .github/package.sh "${{ steps.ver.outputs.suffix }}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kfra-${{ steps.ver.outputs.version }}${{ steps.ver.outputs.suffix }}
+          path: dist/*
+
+  publish:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: kfra-*
+          merge-multiple: true
+          path: dist
+
+      - name: Replace the dev pre-release
+        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/DEV'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release delete dev-latest --cleanup-tag --yes || true
+          gh release create dev-latest dist/* --prerelease --target "$GITHUB_SHA" \
+            --title "Development build ($VERSION, run $GITHUB_RUN_NUMBER)" \
+            --notes "Latest build of the dev branch, commit $GITHUB_SHA. Replaced on every push to dev. The -winxp.zip holds the programs, film tables and documents; the -testimages.zip the test slides; the .exe files are the programs alone."
+
+      - name: Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          TAG: v${{ needs.build.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::warning::$TAG exists already, so no release was made. Raise KFRA_VERSION in lfrprint/Makefile for a new one."
+            exit 0
+          fi
+          prerelease=()
+          [[ "$TAG" == *-* ]] && prerelease=(--prerelease)   # 0.0.0-alpha.1, -beta.2 …
+          gh release create "$TAG" dist/* "${prerelease[@]}" --target "$GITHUB_SHA" \
+            --title "KFRA $VERSION" \
+            --notes "See CHANGELOG.md for what changed. The -winxp.zip holds the programs, film tables and documents for the XP machine; the -testimages.zip the 30 test slides; the .exe files are the programs alone." \
+            --generate-notes
