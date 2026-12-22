@@ -38,6 +38,10 @@ a table applies. Do the first six first; they cover most of what gets loaded in 
 
 ## Colour negative (C-41)
 
+Without the original tables, use **35mm KFRA generic start** as the start table for every film
+below, with offset = the film's speed relative to ISO 100 in stops (ISO 400: -2, 200: -1, 50: +1)
+and colour centre 100,100,100.
+
 | Film | ISO | Start table | Offset | Colour centre | Notes |
 |------|-----|-------------|--------|---------------|-------|
 | Kodak Gold 200 | 200 | 35mm EZ Kodak Gold 100 (J35gold_ez) | -1.0 | 100,100,100 | 2K/4K both present |

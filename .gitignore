@@ -21,6 +21,9 @@ ghidra/
 # film tables come from the RasterPlus / WinRascol installers; see lfrprint/lfc/README.md
 lfrprint/lfc/*
 !lfrprint/lfc/README.md
+!lfrprint/lfc/kfra-film.ini
+!lfrprint/lfc/KFRA_generic.lfc
+!lfrprint/lfc/make_generic_lfc.py
 
 # ---- scratch image dumps ----
 *.ppm

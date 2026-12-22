@@ -13,6 +13,10 @@ anything with a SCSI pass-through interface).
 
 ## What works today
 
+<p align="center"><img src="docs/screenshots/lfrgui-main.png" alt="lfrgui print queue" width="800"></p>
+
+*The print queue (lfrgui) part-way through a run against the built-in simulator, hence the two-second frames. A real 4K frame takes about four minutes.*
+
 * **`lfrprint`** — command-line tool: find the recorder, identify it, inspect film tables, expose an
   image. Verified on hardware: its SCSI traffic is command-for-command and byte-identical (LUTs)
   to SCSI captures of the original software.
@@ -21,7 +25,12 @@ anything with a SCSI pass-through interface).
   completed list, log, frame labels.
 * **Film calibration** — a labelled test roll (exposure ladder, colour, gamma), then pick the good
   frames and the program writes a new film table + film.ini entry. Needed because no table exists
-  for any film made after about 2001.
+  for any film made after about 2001. A free generic starting table is included, so calibration
+  works without the original software's tables.
+
+<p align="center"><img src="docs/screenshots/lfrgui-calibration.png" alt="calibration window" width="604"></p>
+
+*The calibration window after planning a run: 19 labelled frames have been added to the queue.*
 * **Test images** — 30 slides (`testimages/`) for judging exposure, colour, sharpness, registration
   and framing; `testimages/00_README.txt` says what each one checks.
 
@@ -30,9 +39,10 @@ anything with a SCSI pass-through interface).
 | Path | What |
 |------|------|
 | `lfrprint/` | the programs: `src/`, `Makefile`, `README.md` (usage), `CALIBRATION.md`, `FILM-TESTING-PLAN.md` |
-| `lfrprint/lfc/` | film tables go here (not in the repo, see its README) |
+| `lfrprint/lfc/` | film tables: a free generic starting table and its film list are included; original tables go here too (see its README) |
 | `testimages/` | the 30 test slides, 4096x2731 PNG, 23 MB |
 | `KFRA.png` | the logo; `lfrprint/src/kfra.ico` is the program icon made from it |
+| `docs/screenshots/` | the screenshots shown above |
 
 ## Building
 

@@ -28,6 +28,8 @@ talk to the recorder.
 
 ## The print queue (lfrgui.exe)
 
+![lfrgui main window](../docs/screenshots/lfrgui-main.png)
+
 Top: settings. Middle: the images waiting to be exposed. Below: the finished frames. Bottom: log.
 
 1. **Detect recorder** finds the LFR on any SCSI port (or type the port/target by hand).
@@ -76,12 +78,18 @@ resolution (4096x2731 for 4K) with a triangle filter.
 ## Films
 
 Every film stock needs its `.LFC` table for the recorder model (prefix J = model 1008 = Personal LFR
-Plus); film.ini says which tables belong to which recorder and gives their default balance/gamma. The
+Plus); film.ini says which tables belong to which recorder and gives their default balance/gamma.
+The repository ships one free table, `lfc\KFRA_generic.lfc`, with its own list `lfc\kfra-film.ini`,
+which the programs use when no `film.ini` is present. It is a neutral starting point for a
+calibration roll, not a finished film; see `lfc\README.md` for how it relates to the original
+tables. The
 table's curve for the chosen resolution is the LUT the recorder gets; the DPM intensity words are
 scaled by the balance; gamma re-maps the curve input, both matching SCSI captures of the original
 software.
 
 ## Calibrating a new film
+
+![calibration window](../docs/screenshots/lfrgui-calibration.png)
 
 See CALIBRATION.md: a test roll of labelled frames, then pick the good ones and the program writes a
 new film table + film.ini entry (GUI: **Calibration...**; CLI: `lfrprint cal plan|print|fit`).

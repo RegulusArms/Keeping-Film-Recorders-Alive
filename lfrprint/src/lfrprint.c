@@ -284,12 +284,12 @@ static int cmd_cal_fit(const opts *o) {
     if (cal_fit(&p, good, n, &r, err, sizeof err) < 0) { fprintf(stderr, "error: %s\n", err); return 1; }
     if (o->out_file) strncpy(outfile, o->out_file, sizeof outfile - 1), outfile[sizeof outfile - 1] = 0;
     else { strncpy(tmp, o->name, sizeof tmp - 1); tmp[sizeof tmp - 1] = 0; { char *q; for (q = tmp; *q; q++) if (!isalnum((unsigned char)*q)) *q = '_'; } snprintf(outfile, sizeof outfile, "J35cal_%.40s.lfc", tmp); }
-    if (o->filmini) strncpy(ini, o->filmini, sizeof ini - 1), ini[sizeof ini - 1] = 0; else snprintf(ini, sizeof ini, "%s/film.ini", p.dir);
+    if (o->filmini) strncpy(ini, o->filmini, sizeof ini - 1), ini[sizeof ini - 1] = 0; else { FILE *t; snprintf(ini, sizeof ini, "%s/film.ini", p.dir); if ((t = fopen(ini, "r"))) fclose(t); else snprintf(ini, sizeof ini, "%s/kfra-film.ini", p.dir); }
     printf("picked frames: %d (exposure %d, colour %d, gamma %d)\n", n, r.used_exp, r.used_col, r.used_gam);
     printf("result:   DPM intensity x %.3f / %.3f / %.3f versus %s (%+.2f / %+.2f / %+.2f stops), gamma %d baked in\n", r.factor[0], r.factor[1], r.factor[2], p.base, log(r.factor[0]) / log(2), log(r.factor[1]) / log(2), log(r.factor[2]) / log(2), r.gamma);
     if (cal_write_film(&p, &r, o->name, outfile, ini, err, sizeof err) < 0) { fprintf(stderr, "error: %s\n", err); return 1; }
     printf("written:  %s\\%s\n", p.dir, outfile);
-    printf("film.ini: \"%s\" added (previous copy saved as film.ini.bak). It appears in the Film list next time the program starts.\n", o->name);
+    printf("film.ini: \"%s\" added (previous copy saved with .bak). It appears in the Film list next time the program starts.\n", o->name);
     return 0;
 }
 

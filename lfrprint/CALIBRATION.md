@@ -12,7 +12,11 @@ a new table plus a film.ini entry. The new film then appears in the Film list li
 
 In the GUI pick the closest existing film as the base (same maker and type if possible: a Fuji
 negative table for a Fuji negative film, a Kodak slide table for a Kodak slide film), pick the
-resolution, then **Calibration...**:
+resolution, then **Calibration...**. With no original tables, the base is **35mm KFRA generic
+start** (the free table in `lfc\`): it is set up for an ISO 100 colour negative, so the exposure
+offset is simply the ISO difference (ISO 400: -2, ISO 200: -1, ISO 50: +1). Slide film on the
+generic table: start at the same offsets and expect to need a second roll, because its curve shape
+is made for negatives.
 
 * **Run name**: short, letters/digits, e.g. `fuji400`. Used in file names and in the frame labels.
 * **Exposure offset**: stops between the new film and the base table's film. ISO 400 on an ISO 100

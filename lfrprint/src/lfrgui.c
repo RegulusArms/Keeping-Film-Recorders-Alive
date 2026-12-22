@@ -25,7 +25,7 @@
 #include "label.h"
 #include "cal.h"
 
-#define APP_TITLE "KFRA - LFR Print Queue"
+#define APP_TITLE "KFRA Print Queue"
 #define IDI_KFRA 101
 #define MAX_QUEUE 512
 
@@ -583,7 +583,7 @@ static void cal_make(void) {
         snprintf(outfile, sizeof outfile, "J35cal_%.40s.lfc", tmp);
         snprintf(inipath, sizeof inipath, "%s\\film.ini", g_fi.dir);
         if (cal_write_film(&p, &r, newname, outfile, inipath, err, sizeof err) < 0) { MessageBoxA(g_cal, err, APP_TITLE, MB_ICONERROR); return; }
-        snprintf(msg, sizeof msg, "Made %s: exposure x %.2f / %.2f / %.2f versus %s (%+.2f / %+.2f / %+.2f stops), gamma %d baked in. film.ini updated (old copy: film.ini.bak). \"%s\" is now in the Film list with defaults 100/100/100 and 500.",
+        snprintf(msg, sizeof msg, "Made %s: exposure x %.2f / %.2f / %.2f versus %s (%+.2f / %+.2f / %+.2f stops), gamma %d baked in. film list updated (old copy kept as .bak). \"%s\" is now in the Film list with defaults 100/100/100 and 500.",
                  outfile, r.factor[0], r.factor[1], r.factor[2], p.base, log(r.factor[0]) / log(2), log(r.factor[1]) / log(2), log(r.factor[2]) / log(2), r.gamma, newname);
     }
     SetWindowTextA(CC(ID_CAL_RESULT), msg); logf_("%s", msg);
@@ -836,7 +836,7 @@ static void load_ini(void) {
     char b[MAX_PATH]; int i;
     set_int(ID_PORT, GetPrivateProfileIntA("settings", "port", 2, g_ini)); set_int(ID_TARGET, GetPrivateProfileIntA("settings", "target", 4, g_ini));
     GetPrivateProfileStringA("settings", "filmini", "", b, sizeof b, g_ini);
-    if (!b[0] || GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) { snprintf(b, sizeof b, "%s\\lfc\\film.ini", g_exe_dir); if (GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) b[0] = 0; }
+    if (!b[0] || GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) { snprintf(b, sizeof b, "%s\\lfc\\film.ini", g_exe_dir); if (GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) { snprintf(b, sizeof b, "%s\\lfc\\kfra-film.ini", g_exe_dir); if (GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES) b[0] = 0; } }   /* no vendor film.ini: fall back to the free list */
     if (b[0]) load_filmini(b); else { logf_("film.ini not found: click 'film.ini...' and pick it (RasterPlus keeps it in Lsrgrfx\\film.ini; a copy is in the lfc folder next to this program)"); fill_film_combo(); }
     GetPrivateProfileStringA("settings", "film", "", b, sizeof b, g_ini);
     if (b[0]) { int idx = (int)SendMessageA(C(ID_FILM), CB_FINDSTRINGEXACT, (WPARAM)-1, (LPARAM)b); if (idx >= 0) { SendMessageA(C(ID_FILM), CB_SETCURSEL, idx, 0); film_changed(1); } }
@@ -868,7 +868,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE hp, LPSTR cmd, int show) {
     if (w < 1000) w = 1000; if (h < 600) h = 600;
     g_main = CreateWindowExA(0, "LfrGuiMain", APP_TITLE, WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, x, y, w, h, NULL, NULL, hi, NULL);
     if (!g_main) return 1;
-    logf_("LFR Print Queue - lfrprint GUI. Settings in %s", g_ini);
+    logf_("KFRA Print Queue (lfrgui). Settings in %s", g_ini);
     load_ini();
     load_queue();
     {   /* command line: image files are added to the queue; --start starts it (handy for shortcuts) */
